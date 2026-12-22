@@ -1,0 +1,7 @@
+skenario,planner,biaya,langkah,diperiksa_total,urutan
+normal,BFS,115,107,855,BDIJGECAFH
+normal,GREEDY,115,107,137,BDIJGECAFH
+normal,ASTAR,95,95,216,BDECAGIJHF
+darurat_panas,BFS,118,110,835,BDGIFHJECA
+darurat_panas,GREEDY,118,110,138,BDGIFHJECA
+darurat_panas,ASTAR,100,98,216,BDGIJHFECA

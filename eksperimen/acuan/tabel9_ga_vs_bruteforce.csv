@@ -1,0 +1,3 @@
+skenario,urutan_bf,fitness_bf,waktu_bf_s,urutan_ga,fitness_ga,seed_optimum_dari_5,selisih_rata2_persen,waktu_ga_s
+normal,BDECAGHF,262.67,0.034,BDECAGHF,262.67,4,0.767,0.065
+darurat_panas,BDFHGECA,260.31,0.034,BDFHGECA,260.31,5,0.0,0.067

@@ -1,0 +1,6 @@
+# Wajib untuk menjalankan program dan eksperimen
+numpy>=1.24
+matplotlib>=3.7
+
+# Opsional: hanya untuk verifikasi_networkx.py (memeriksa hasil algoritma buatan sendiri)
+networkx>=3.0

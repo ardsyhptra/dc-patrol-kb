@@ -1,0 +1,9 @@
+skenario,varian,rata2,std,seed_optimum_dari_30
+normal,K2 (acuan),338.51,3.815,19
+normal,K2 tanpa elitism (e0),345.32,12.245,10
+normal,K2 mutasi 0.5,336.67,2.691,26
+normal,K2 crossover 0.6,337.99,3.628,21
+darurat_panas,K2 (acuan),365.52,1.459,14
+darurat_panas,K2 tanpa elitism (e0),399.68,14.365,0
+darurat_panas,K2 mutasi 0.5,364.74,1.293,22
+darurat_panas,K2 crossover 0.6,365.13,1.432,18

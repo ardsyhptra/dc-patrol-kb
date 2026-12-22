@@ -1,0 +1,162 @@
+
+==========================================================================================
+V.1 PENCARIAN JALUR (8 pasang titik, waktu = rata-rata 30 eksekusi)
+==========================================================================================
+Pasangan Algo     Langkah  Biaya Diperiksa  Waktu(ms)
+S->J     BFS           37     37       287     0.3152
+S->J     GREEDY        37     37        38     0.0653
+S->J     ASTAR         37     37       176     0.3160
+
+S->E     BFS           24     40       147     0.1585
+S->E     GREEDY        24     40        25     0.0423
+S->E     ASTAR         24     24        71     0.1222
+
+B->H     BFS           28     36       257     0.2799
+B->H     GREEDY        32     36        50     0.0755
+B->H     ASTAR         32     36       103     0.1806
+
+A->J     BFS           29     29       258     0.2861
+A->J     GREEDY        29     29        45     0.0755
+A->J     ASTAR         29     29        95     0.1699
+
+D->G     BFS           20     20       192     0.2060
+D->G     GREEDY        20     20        21     0.0389
+D->G     ASTAR         20     20        47     0.0856
+
+C->F     BFS           26     34       256     0.2752
+C->F     GREEDY        26     34        27     0.0503
+C->F     ASTAR         26     28        85     0.1521
+
+I->B     BFS           27     47       277     0.3050
+I->B     GREEDY        27     47        28     0.0506
+I->B     ASTAR         27     31       155     0.2775
+
+G->F     BFS           14     22       154     0.1689
+G->F     GREEDY        14     22        15     0.0267
+G->F     ASTAR         14     22        76     0.1344
+
+Ringkasan per algoritma (rata-rata 8 pasangan):
+  BFS     biaya= 33.12  diperiksa=  228.5  waktu=0.2493 ms  | biaya > A* pada 3/8 pasang: S->E, C->F, I->B
+  GREEDY  biaya= 33.12  diperiksa=   31.1  waktu=0.0531 ms  | biaya > A* pada 3/8 pasang: S->E, C->F, I->B
+  ASTAR   biaya= 28.38  diperiksa=  101.0  waktu=0.1798 ms  | biaya > A* pada 0/8 pasang: -
+
+==========================================================================================
+V.2 FUZZY (8 kombinasi termasuk nilai batas)
+==========================================================================================
+Pojok minimum              18     0    15.53   Dingin&Rendah->Rendah(1.0)
+Pojok maksimum             50   100    84.47   Panas&Tinggi->Tinggi(1.0)
+Titik tengah               34    50    50.00   Normal&Sedang->Sedang(1.0)
+Batas Dingin/Normal        27    50    29.26   Dingin&Sedang->Rendah(0.5); Normal&Sedang->Sedang(0.3)
+Batas Normal/Panas         41    50    70.74   Normal&Sedang->Sedang(0.3); Panas&Sedang->Tinggi(0.5)
+Batas Rendah/Sedang        34    35    32.98   Normal&Rendah->Rendah(0.4); Normal&Sedang->Sedang(0.4)
+Panas + beban rendah       44    25    50.00   Panas&Rendah->Sedang(0.8)
+Dingin + beban tinggi      24   100    50.00   Dingin&Tinggi->Sedang(1.0)
+
+Prioritas tiap rak per skenario:
+  normal         A=17 B=84 C=50 D=25 E=84 F=59 G=16 H=73 I=41 J=41
+  darurat_panas  A=17 B=16 C=28 D=16 E=24 F=84 G=83 H=84 I=84 J=59
+
+==========================================================================================
+V.3 GA: 4 KOMBINASI PARAMETER x 5 SEED (10 rak)
+==========================================================================================
+
+Skenario normal | optimum eksak (DP) = 335.61
+Konfigurasi                       Terbaik   Rata2    Std Terburuk Waktu(s)  #opt
+K1 pop30 g100 pc0.8 pm0.05 e1      335.61  347.97  12.12   371.18    0.022   1/5
+K2 pop60 g150 pc0.9 pm0.2 e2       335.61  337.19   3.17   343.53    0.070   4/5
+K3 pop100 g200 pc0.9 pm0.2 e2      335.61  338.78   3.88   343.53    0.155   3/5
+K4 pop60 g150 pc0.6 pm0.5 e0       335.61  341.94   3.17   343.53    0.068   1/5
+
+Skenario darurat_panas | optimum eksak (DP) = 363.96
+Konfigurasi                       Terbaik   Rata2    Std Terburuk Waktu(s)  #opt
+K1 pop30 g100 pc0.8 pm0.05 e1      363.96  387.86  21.99   414.89    0.021   2/5
+K2 pop60 g150 pc0.9 pm0.2 e2       363.96  365.13   1.43   366.88    0.067   3/5
+K3 pop100 g200 pc0.9 pm0.2 e2      363.96  364.54   1.17   366.88    0.153   4/5
+K4 pop60 g150 pc0.6 pm0.5 e0       366.88  382.80  16.21   411.09    0.068   0/5
+
+Tambahan: 30 seed (100-129) per konfigurasi, untuk perbandingan yang lebih andal
+Skenario       Konfigurasi                         Rata2    Std   #opt
+normal         K1 pop30 g100 pc0.8 pm0.05 e1      353.90  23.50    9/30
+normal         K2 pop60 g150 pc0.9 pm0.2 e2       338.51   3.82   19/30
+normal         K3 pop100 g200 pc0.9 pm0.2 e2      339.31   3.95   16/30
+normal         K4 pop60 g150 pc0.6 pm0.5 e0       339.16   6.54   21/30
+darurat_panas  K1 pop30 g100 pc0.8 pm0.05 e1      386.46  19.01    3/30
+darurat_panas  K2 pop60 g150 pc0.9 pm0.2 e2       365.52   1.46   14/30
+darurat_panas  K3 pop100 g200 pc0.9 pm0.2 e2      365.61   1.45   13/30
+darurat_panas  K4 pop60 g150 pc0.6 pm0.5 e0       383.74  13.46    4/30
+
+Ablasi (30 seed): K2 dengan HANYA satu parameter diubah
+Skenario       Varian                       Rata2    Std   #opt
+normal         K2 (acuan)                  338.51   3.82   19/30
+normal         K2 tanpa elitism (e0)       345.32  12.24   10/30
+normal         K2 mutasi 0.5               336.67   2.69   26/30
+normal         K2 crossover 0.6            337.99   3.63   21/30
+darurat_panas  K2 (acuan)                  365.52   1.46   14/30
+darurat_panas  K2 tanpa elitism (e0)       399.68  14.36    0/30
+darurat_panas  K2 mutasi 0.5               364.74   1.29   22/30
+darurat_panas  K2 crossover 0.6            365.13   1.43   18/30
+
+==========================================================================================
+V.4 GA vs BRUTE FORCE (8 tujuan: ABCDEFGH, 40320 permutasi)
+==========================================================================================
+normal         brute: BDECAGHF F=262.67 (0.035s) | GA terbaik: BDECAGHF F=262.67 | optimum 4/5 seed | selisih rata2 0.77% | GA 0.066s/run
+darurat_panas  brute: BDFHGECA F=260.31 (0.034s) | GA terbaik: BDFHGECA F=260.31 | optimum 5/5 seed | selisih rata2 0.00% | GA 0.067s/run
+
+Pembanding aturan sederhana (10 rak, fitness):
+  normal        GA (terbaik 5 seed)   BDECAGIJHF   F= 335.61 biaya=  95 ket.berbobot= 240.61
+  normal        Tujuan terdekat       BDECAGIJHF   F= 335.61 biaya=  95 ket.berbobot= 240.61
+  normal        Prioritas tertinggi   EBHFCIJDAG   F= 691.69 biaya= 221 ket.berbobot= 470.69
+  darurat_panas GA (terbaik 5 seed)   BDGIJHFECA   F= 363.96 biaya= 100 ket.berbobot= 263.96
+  darurat_panas Tujuan terdekat       BDECAGIJHF   F= 419.16 biaya=  95 ket.berbobot= 324.16
+  darurat_panas Prioritas tertinggi   FHIGJCEADB   F= 442.86 biaya= 139 ket.berbobot= 303.86
+
+==========================================================================================
+PERBANDINGAN PLANNER PADA LEVEL MISI PENUH (fuzzy + GA seed 0)
+==========================================================================================
+Skenario       Planner  Biaya Langkah Diperiksa  Urutan
+normal         BFS        115     107       855  BDIJGECAFH
+normal         GREEDY     115     107       137  BDIJGECAFH
+normal         ASTAR       95      95       216  BDECAGIJHF
+darurat_panas  BFS        118     110       835  BDGIFHJECA
+darurat_panas  GREEDY     118     110       138  BDGIFHJECA
+darurat_panas  ASTAR      100      98       216  BDGIJHFECA
+
+==========================================================================================
+PENGARUH FUZZY & SENSITIVITAS BOBOT beta (optimum eksak DP, 10 rak)
+==========================================================================================
+Skenario         beta Biaya  Ket.berbobot  Urutan      beda dari beta=0?
+normal              0    92        251.53  BDFHIJGECA  -
+normal           0.25    92        251.53  BDFHIJGECA  -
+normal            0.5    95        240.61  BDECAGIJHF  YA
+normal              1    95        240.61  BDECAGIJHF  YA
+normal              2    95        240.61  BDECAGIJHF  YA
+normal              5    95        240.61  BDECAGIJHF  YA
+normal             10    95        240.61  BDECAGIJHF  YA
+darurat_panas       0    92        274.88  BDFHIJGECA  -
+darurat_panas    0.25    92        274.88  BDFHIJGECA  -
+darurat_panas     0.5    92        274.88  BDFHIJGECA  -
+darurat_panas       1   100        263.96  BDGIJHFECA  YA
+darurat_panas       2   100        263.96  BDGIJHFECA  YA
+darurat_panas       5   100        263.96  BDGIJHFECA  YA
+darurat_panas      10   100        263.96  BDGIJHFECA  YA
+
+Urutan kedua skenario berbeda satu sama lain pada beta: [0.5, 1, 2, 5, 10]
+
+Selesai dalam 42.1 detik. Hasil tersimpan di folder hasil/:
+  - tabel/tabel10_ga_vs_aturan_sederhana.csv
+  - tabel/tabel11_planner_misi.csv
+  - tabel/tabel1_prioritas.csv
+  - tabel/tabel4_pencarian.csv
+  - tabel/tabel5_fuzzy.csv
+  - tabel/tabel6_sensitivitas_beta.csv
+  - tabel/tabel7_ga_parameter.csv
+  - tabel/tabel8a_ga_30seed.csv
+  - tabel/tabel8b_ga_ablasi.csv
+  - tabel/tabel9_ga_vs_bruteforce.csv
+  - gambar/gambar3_pencarian.png
+  - gambar/gambar4_fuzzy_keanggotaan.png
+  - gambar/gambar6_ga_konvergensi.png
+  - gambar/tambahan_fuzzy_permukaan.png
+  - gambar/tambahan_planner_misi.png
+  - gambar/tambahan_sensitivitas_beta.png
+  - log_eksperimen.txt

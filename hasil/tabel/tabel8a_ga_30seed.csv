@@ -1,0 +1,9 @@
+skenario,konfigurasi,rata2,std,seed_optimum_dari_30
+normal,K1 pop30 g100 pc0.8 pm0.05 e1,353.9,23.501,9
+normal,K2 pop60 g150 pc0.9 pm0.2 e2,338.51,3.815,19
+normal,K3 pop100 g200 pc0.9 pm0.2 e2,339.31,3.95,16
+normal,K4 pop60 g150 pc0.6 pm0.5 e0,339.16,6.542,21
+darurat_panas,K1 pop30 g100 pc0.8 pm0.05 e1,386.46,19.007,3
+darurat_panas,K2 pop60 g150 pc0.9 pm0.2 e2,365.52,1.459,14
+darurat_panas,K3 pop100 g200 pc0.9 pm0.2 e2,365.61,1.449,13
+darurat_panas,K4 pop60 g150 pc0.6 pm0.5 e0,383.74,13.456,4

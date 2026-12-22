@@ -1,0 +1,9 @@
+kasus,suhu,beban,prioritas,aturan_aktif
+Pojok minimum,18,0,15.53,Dingin&Rendah->Rendah(1.0)
+Pojok maksimum,50,100,84.47,Panas&Tinggi->Tinggi(1.0)
+Titik tengah,34,50,50.0,Normal&Sedang->Sedang(1.0)
+Batas Dingin/Normal,27,50,29.26,Dingin&Sedang->Rendah(0.5); Normal&Sedang->Sedang(0.3)
+Batas Normal/Panas,41,50,70.74,Normal&Sedang->Sedang(0.3); Panas&Sedang->Tinggi(0.5)
+Batas Rendah/Sedang,34,35,32.98,Normal&Rendah->Rendah(0.4); Normal&Sedang->Sedang(0.4)
+Panas + beban rendah,44,25,50.0,Panas&Rendah->Sedang(0.8)
+Dingin + beban tinggi,24,100,50.0,Dingin&Tinggi->Sedang(1.0)

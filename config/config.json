@@ -1,0 +1,96 @@
+{
+  "judul": "DC-Patrol: Robot Patroli Pemeliharaan Data Center",
+  "map": {
+    "grid": [
+      "S...................",
+      ".####.####.####....A",
+      ".####.####.####.....",
+      "..B.cc..hh...cc...C.",
+      "....cc..hh...cc.....",
+      ".####.####.####.....",
+      ".####.####.####.....",
+      "..D.....hhhh.....E..",
+      "....................",
+      "#########.....######",
+      "...ccc..............",
+      ".####.####.####.....",
+      ".####.####.####.....",
+      "..F.....hh......G...",
+      "....cc..hh...cc.....",
+      ".####.####.####.....",
+      ".####.####.####.....",
+      "..H...hhhh.....I....",
+      "....................",
+      "..................J."
+    ],
+    "legend": {
+      "S": "titik awal robot (pintu masuk)",
+      "A-J": "rak server yang harus diperiksa (tujuan)",
+      ".": "lorong bersih (biaya 1)",
+      "c": "lorong berkabel (biaya 3)",
+      "h": "zona panas / berbahaya (biaya 5)",
+      "#": "rak/dinding (tidak bisa dilewati)"
+    },
+    "terrain_cost": { ".": 1, "c": 3, "h": 5 },
+    "special_cell_cost": 1,
+    "blocked": ["#"]
+  },
+  "modules": {
+    "search": ["BFS", "GREEDY", "ASTAR"],
+    "fuzzy": true,
+    "ga": true
+  },
+  "fuzzy": {
+    "catatan": "tri=[a,b,c] segitiga; trap=[a,b,c,d] trapesium. Nilai bisa diubah tanpa menyentuh kode.",
+    "resolusi_defuzzifikasi": 1001,
+    "inputs": {
+      "suhu":  {"label": "Suhu rak (C)", "range": [18, 50],
+                "sets": {"Dingin": ["trap", 18, 18, 24, 30],
+                         "Normal": ["tri", 24, 34, 44],
+                         "Panas":  ["trap", 38, 44, 50, 50]}},
+      "beban": {"label": "Beban CPU (%)", "range": [0, 100],
+                "sets": {"Rendah": ["trap", 0, 0, 20, 45],
+                         "Sedang": ["tri", 25, 50, 75],
+                         "Tinggi": ["trap", 55, 80, 100, 100]}}
+    },
+    "output": {"label": "Prioritas pemeriksaan (0-100)", "range": [0, 100],
+               "sets": {"Rendah": ["trap", 0, 0, 20, 40],
+                        "Sedang": ["tri", 30, 50, 70],
+                        "Tinggi": ["trap", 60, 80, 100, 100]}},
+    "rules": [
+      ["Dingin", "Rendah", "Rendah"], ["Dingin", "Sedang", "Rendah"], ["Dingin", "Tinggi", "Sedang"],
+      ["Normal", "Rendah", "Rendah"], ["Normal", "Sedang", "Sedang"], ["Normal", "Tinggi", "Tinggi"],
+      ["Panas",  "Rendah", "Sedang"], ["Panas",  "Sedang", "Tinggi"], ["Panas",  "Tinggi", "Tinggi"]
+    ]
+  },
+  "ga": {
+    "catatan": "fitness = alpha*biaya_total + beta*sum(prioritas_i/100 * biaya_kumulatif_sampai_rak_i); makin kecil makin baik",
+    "alpha": 1.0,
+    "beta": 1.0,
+    "populasi": 60,
+    "generasi": 150,
+    "p_crossover": 0.9,
+    "p_mutasi": 0.2,
+    "elitism": 2,
+    "tournament_k": 3,
+    "seed": 0,
+    "jumlah_tujuan_brute_force": 8
+  },
+  "active_scenario": "normal",
+  "scenarios": {
+    "normal": {
+      "A": {"suhu": 30, "beban": 25}, "B": {"suhu": 44, "beban": 85},
+      "C": {"suhu": 36, "beban": 55}, "D": {"suhu": 26, "beban": 30},
+      "E": {"suhu": 48, "beban": 92}, "F": {"suhu": 33, "beban": 60},
+      "G": {"suhu": 24, "beban": 20}, "H": {"suhu": 41, "beban": 70},
+      "I": {"suhu": 29, "beban": 45}, "J": {"suhu": 38, "beban": 40}
+    },
+    "darurat_panas": {
+      "A": {"suhu": 26, "beban": 20}, "B": {"suhu": 24, "beban": 15},
+      "C": {"suhu": 28, "beban": 30}, "D": {"suhu": 25, "beban": 22},
+      "E": {"suhu": 27, "beban": 28}, "F": {"suhu": 47, "beban": 92},
+      "G": {"suhu": 42, "beban": 78}, "H": {"suhu": 48, "beban": 95},
+      "I": {"suhu": 44, "beban": 85}, "J": {"suhu": 38, "beban": 60}
+    }
+  }
+}

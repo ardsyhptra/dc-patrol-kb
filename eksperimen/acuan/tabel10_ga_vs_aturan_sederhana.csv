@@ -1,0 +1,7 @@
+skenario,metode,urutan,fitness,biaya,keterlambatan_berbobot
+normal,GA (terbaik 5 seed),BDECAGIJHF,335.61,95,240.61
+normal,Tujuan terdekat,BDECAGIJHF,335.61,95,240.61
+normal,Prioritas tertinggi,EBHFCIJDAG,691.69,221,470.69
+darurat_panas,GA (terbaik 5 seed),BDGIJHFECA,363.96,100,263.96
+darurat_panas,Tujuan terdekat,BDECAGIJHF,419.16,95,324.16
+darurat_panas,Prioritas tertinggi,FHIGJCEADB,442.86,139,303.86

@@ -1,0 +1,9 @@
+skenario,konfigurasi,terbaik,rata2,std,terburuk,waktu_s,seed_optimum_dari_5,optimum_eksak
+normal,K1 pop30 g100 pc0.8 pm0.05 e1,335.61,347.97,12.124,371.18,0.022,1,335.61
+normal,K2 pop60 g150 pc0.9 pm0.2 e2,335.61,337.19,3.167,343.53,0.07,4,335.61
+normal,K3 pop100 g200 pc0.9 pm0.2 e2,335.61,338.78,3.879,343.53,0.155,3,335.61
+normal,K4 pop60 g150 pc0.6 pm0.5 e0,335.61,341.94,3.167,343.53,0.068,1,335.61
+darurat_panas,K1 pop30 g100 pc0.8 pm0.05 e1,363.96,387.86,21.994,414.89,0.021,2,363.96
+darurat_panas,K2 pop60 g150 pc0.9 pm0.2 e2,363.96,365.13,1.432,366.88,0.067,3,363.96
+darurat_panas,K3 pop100 g200 pc0.9 pm0.2 e2,363.96,364.54,1.17,366.88,0.153,4,363.96
+darurat_panas,K4 pop60 g150 pc0.6 pm0.5 e0,366.88,382.8,16.215,411.09,0.068,0,363.96

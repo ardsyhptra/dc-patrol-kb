@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment (JANGAN di-push)
+.venv/
+venv/
+env/
+
+# Editor / sistem operasi
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

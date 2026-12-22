@@ -1,0 +1,15 @@
+skenario,beta,biaya,keterlambatan_berbobot,urutan_optimum,beda_dari_beta0
+normal,0,92,251.53,BDFHIJGECA,False
+normal,0.25,92,251.53,BDFHIJGECA,False
+normal,0.5,95,240.61,BDECAGIJHF,True
+normal,1,95,240.61,BDECAGIJHF,True
+normal,2,95,240.61,BDECAGIJHF,True
+normal,5,95,240.61,BDECAGIJHF,True
+normal,10,95,240.61,BDECAGIJHF,True
+darurat_panas,0,92,274.88,BDFHIJGECA,False
+darurat_panas,0.25,92,274.88,BDFHIJGECA,False
+darurat_panas,0.5,92,274.88,BDFHIJGECA,False
+darurat_panas,1,100,263.96,BDGIJHFECA,True
+darurat_panas,2,100,263.96,BDGIJHFECA,True
+darurat_panas,5,100,263.96,BDGIJHFECA,True
+darurat_panas,10,100,263.96,BDGIJHFECA,True
