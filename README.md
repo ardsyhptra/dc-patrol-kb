@@ -69,7 +69,7 @@ Warna di peta: biru = titik awal, hijau = rak, kuning = berkabel, merah = zona p
 
 ## Struktur proyek
 ```
-dc-patrol/
+kb-agent/
 ├── main.py                        program utama (menu interaktif dan CLI)
 ├── requirements.txt               daftar pustaka
 ├── config/
