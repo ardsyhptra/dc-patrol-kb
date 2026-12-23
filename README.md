@@ -98,8 +98,8 @@ dc-patrol/
 - Pustaka (lihat `requirements.txt`): **numpy**, **matplotlib**, dan *(opsional, hanya untuk verifikasi)* **networkx**
 
 ```bash
-git clone https://github.com/<USERNAME>/<NAMA-REPO>.git
-cd <NAMA-REPO>
+git clone https://github.com/ardsyhptra/dc-patrol-kb.git
+cd <dc-patrol-kb>
 
 python -m venv .venv                  # opsional, disarankan
 .\.venv\Scripts\Activate.ps1          # Windows PowerShell   (Linux/Mac: source .venv/bin/activate)
@@ -199,10 +199,9 @@ python eksperimen/verifikasi_networkx.py     # periksa algoritma pencarian terha
 |---|---|
 | Nama | Ardsyhptra |
 | NIM | 101102400018 |
-| Kelas | [isi kelas] |
+| Kelas | CE - 07 - 01 |
 | Program studi | S1 Teknik Komputer, Telkom University Surabaya |
 | Mata kuliah | Praktikum Kecerdasan Buatan (Tugas Besar) |
-| Video demo | [isi tautan video] |
-| Laporan | [isi tautan laporan] |
+| Video demo | https://youtu.be/opqO9iHyX5Q |
 
 Bantuan AI dan sumber kode yang digunakan dinyatakan pada Lampiran A laporan.
